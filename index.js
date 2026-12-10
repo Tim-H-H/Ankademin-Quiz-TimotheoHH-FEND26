@@ -97,12 +97,12 @@ function render() {
   options.innerHTML = "";
 
   currentquestion.options.forEach((option, index) => {
-    const btn = document.createElement("button");
-    btn.textContent = option;
-    btn.addEventListener("click", () => {
+    const button = document.createElement("button");
+    button.textContent = option;
+    button.addEventListener("click", () => {
       checkAnswer(index);
     });
-    options.append(btn);
+    options.append(button);
   });
 }
 
@@ -110,8 +110,8 @@ function checkAnswer(chosen) {
   const currentquestion = questions[current];
   const buttons = document.querySelectorAll("#options button");
 
-  buttons.forEach((btn) => {
-    btn.disabled = true;
+  buttons.forEach((button) => {
+    button.disabled = true;
   });
 
   buttons[currentquestion.answer].classList.add("correct");
