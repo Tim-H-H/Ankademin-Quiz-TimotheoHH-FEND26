@@ -79,8 +79,8 @@ const image = document.querySelector("#image");
 const options = document.querySelector("#options");
 const feedback = document.querySelector("#feedback");
 const scoreText = document.querySelector("#score");
-const nextBtn = document.querySelector("#next");
-const restartBtn = document.querySelector("#restart");
+const nextButton = document.querySelector("#next");
+const restartButton = document.querySelector("#restart");
 
 let current = 0;
 let score = 0;
@@ -93,7 +93,7 @@ function render() {
   image.src = currentquestion.img;
   image.alt = currentquestion.question;
   feedback.textContent = "";
-  nextBtn.classList.add("hidden");
+  nextButton.classList.add("hidden");
   options.innerHTML = "";
 
   currentquestion.options.forEach((option, index) => {
@@ -123,7 +123,7 @@ function checkAnswer(chosen) {
   }
 
   feedback.textContent = currentquestion.feedback;
-  nextBtn.classList.remove("hidden");
+  nextButton.classList.remove("hidden");
 }
 
 function next() {
@@ -146,7 +146,7 @@ function restart() {
   render();
 }
 
-nextBtn.addEventListener("click", next);
-restartBtn.addEventListener("click", restart);
+nextButton.addEventListener("click", next);
+restartButton.addEventListener("click", restart);
 
 render();
